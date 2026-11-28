@@ -1,13 +1,12 @@
 package com.example.gestionycatalogoart;
 
 public class Pieza {
-    private int id;
-    //id debe ser unico e inmutable
+    private final int id;
     private String nombre;
     private String puesto;
-    private double salario;
+    private Double salario;
 
-    public Pieza(int id, String nombre, String puesto, double salario) {
+    public Pieza(int id, String nombre, String puesto, Double salario) {
         this.id = id;
         this.nombre = nombre;
         this.puesto = puesto;
@@ -17,23 +16,17 @@ public class Pieza {
     public int getId() {
         return id;
     }
+
     public String getNombre() {
         return nombre;
     }
+
     public String getPuesto() {
         return puesto;
     }
-    public double getSalario() {
+
+    public Double getSalario() {
         return salario;
-    }
-
-    @Override
-    public String toString() {
-        return id + " " + nombre + " " + puesto + " " + salario;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     public void setNombre(String nombre) {
@@ -44,7 +37,12 @@ public class Pieza {
         this.puesto = puesto;
     }
 
-    public void setSalario(double salario) {
+    public void setSalario(Double salario) {
         this.salario = salario;
+    }
+
+    @Override
+    public String toString() {
+        return id + "," + nombre + "," + puesto + "," + salario;
     }
 }

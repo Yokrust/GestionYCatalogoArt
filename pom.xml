@@ -61,7 +61,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                com.example.gestionycatalogoart/com.example.gestionycatalogoart.CatalogoApp
+                                com.example.gestionycatalogoart/com.example.gestionycatalogoart.GestionCatalogoApp
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
