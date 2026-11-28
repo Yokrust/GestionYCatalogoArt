@@ -9,7 +9,7 @@ import javafx.stage.Stage;
 
 import java.util.Optional;
 
-public class PiezasController {
+public class CatalogoController {
 
     @FXML
     private TextField idText;
