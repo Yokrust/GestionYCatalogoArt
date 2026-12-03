@@ -13,7 +13,7 @@ public class GestionCatalogoApp extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("vistas/principal-view.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("vistas/login-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
         stage.setTitle("Gestion y Catalogo de Arte");
         stage.setScene(scene);

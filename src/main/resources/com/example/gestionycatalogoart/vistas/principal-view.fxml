@@ -4,7 +4,7 @@
 <?import javafx.scene.control.TabPane?>
 
 <!-- Ventana principal: cada pestaña vive en su propio archivo -->
-<TabPane fx:id="tabPrincipal" prefHeight="540.0" prefWidth="800.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<TabPane fx:id="tabPrincipal" prefHeight="540.0" prefWidth="800.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.gestionycatalogoart.controlador.PrincipalController">
     <tabs>
         <Tab fx:id="tabCatalogo" text="Catálogo">
             <content><fx:include fx:id="catalogo" source="catalogo-tab.fxml" /></content>

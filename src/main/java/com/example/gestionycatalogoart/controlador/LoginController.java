@@ -1,106 +1,100 @@
 package com.example.gestionycatalogoart.controlador;
 
-import com.example.gestionycatalogoart.ManejadorGestionCatalogo;
+import com.example.gestionycatalogoart.dao.ConexionBD;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
-import javafx.scene.image.Image;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
-
 import java.io.IOException;
-import java.util.Objects;
 
 public class LoginController {
 
     @FXML
-    private TextField urlTxt;
+    private TextField txtUrl;
     @FXML
-    private TextField usuarioTxt;
+    private TextField txtUsuario;
     @FXML
-    private PasswordField passwordTxt;
+    private PasswordField txtPassword;
 
     @FXML
-    public void initialize(){
-        urlTxt.setOnAction(e -> usuarioTxt.requestFocus());
-        usuarioTxt.setOnAction(event -> passwordTxt.requestFocus());
-        passwordTxt.setOnAction(event -> ingresar());
-        urlTxt.setText("jdbc:mysql://localhost:3306/gestionycatalogodb");
+    public void initialize() {
+        txtUrl.setOnAction(e -> txtUsuario.requestFocus());
+        txtUsuario.setOnAction(event -> txtPassword.requestFocus());
+        txtPassword.setOnAction(event -> ingresar());
+
+        txtUrl.setText("jdbc:mysql://localhost:3306/arte");
+        txtUsuario.setText("developer");
+        txtPassword.setText("msql123");
     }
 
     @FXML
-    private void ingresar(){
+    private void ingresar() {
 
-        //Estos valores se deben obtener de TextFields
-        String url = urlTxt.getText();
-        String usuario = usuarioTxt.getText();
-        String password = passwordTxt.getText();
+        String url = txtUrl.getText().trim();
+        String usuario = txtUsuario.getText().trim();
+        String password = txtPassword.getText();
 
-
-        //Validar que no esten vacios
-        if(usuario.isEmpty()){
-            mostrarAlerta("Ingrese un usuario.","Aviso", Alert.AlertType.WARNING);
-            usuarioTxt.requestFocus();
+        if (url.isEmpty()) {
+            mostrarError("Ingrese la URL de conexión.");
+            txtUrl.requestFocus();
             return;
         }
-        if (password.isEmpty()){
-            mostrarAlerta("Ingrese una contraseña.","Aviso", Alert.AlertType.WARNING);
-            passwordTxt.requestFocus();
+        if (usuario.isEmpty()) {
+            mostrarError("Ingrese un usuario.");
+            txtUsuario.requestFocus();
             return;
         }
-        usuarioTxt.clear();
-        passwordTxt.clear();
-
-        //Probamos conexion
-        ManejadorGestionCatalogo db = new ManejadorGestionCatalogo(url, usuario, password);
-
-        if (!db.probarConexion()){
-            mostrarAlerta("No se pudo establecer conexion a la base de datos.\n Verifica los datos y la red",
-                    "Error de conexion",
-                    Alert.AlertType.ERROR);
-            usuarioTxt.requestFocus();
+        if (password.isEmpty()) {
+            mostrarError("Ingrese una contraseña.");
+            txtPassword.requestFocus();
             return;
         }
 
-        //Cargar CRUDEmpleados-view
+        ConexionBD conexion = new ConexionBD(url, usuario, password);
+
+        if (!conexion.probarConexion()) {
+            mostrarError("No se pudo conectar: verifica la URL, el usuario, la contraseña o que PostgreSQL esté activo.");
+            txtPassword.clear();
+            txtPassword.requestFocus();
+            return;
+        }
+
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("main-view.fxml"));
-            Scene scene = new Scene(fxmlLoader.load(), 600, 600);
+            FXMLLoader fxmlLoader = new FXMLLoader(
+                    getClass().getResource("/com/example/gestionycatalogoart/vistas/principal-view.fxml"));
+            Scene scene = new Scene(fxmlLoader.load());
 
-            GestionCatalogoController controller = fxmlLoader.getController();
-           //Todo: La conexion se manejara con Conexion, a implementarse en DAO
-           // controller.configurarConexion(url, usuario, password);
+            PrincipalController controller = fxmlLoader.getController();
+            controller.setConexion(conexion);
 
-            Stage stage = (Stage) usuarioTxt.getScene().getWindow();
-            stage.setTitle("Gestion y Catalogo");
-            stage.getIcons().add(new Image(Objects.requireNonNull(getClass().getResourceAsStream("icono.png"))));
+            Stage stage = (Stage) txtUsuario.getScene().getWindow();
+            stage.setTitle("Catalogo Art");
             stage.setScene(scene);
             stage.centerOnScreen();
             stage.show();
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            mostrarError("No se pudo abrir la ventana principal: " + e.getMessage());
+            e.printStackTrace();
         }
-
-        mostrarAlerta("Conexion exitosa.", "Conexion exitosa", Alert.AlertType.CONFIRMATION);
-
     }
 
-    private void mostrarAlerta(String mensaje, String titulo, Alert.AlertType tipo){
-        Alert alerta = new Alert(tipo);
-        alerta.setTitle(titulo);
+    private void mostrarError(String mensaje) {
+        Alert alerta = new Alert(Alert.AlertType.ERROR);
+        alerta.setTitle("Error de Conexion.");
         alerta.setHeaderText(null);
         alerta.setContentText(mensaje);
 
         //Obtener ventana principal
         Stage stage = null;
-        if(usuarioTxt.getScene() != null)
-            stage = (Stage) usuarioTxt.getScene().getWindow();
+        if(txtUrl.getScene() != null)
+            stage = (Stage) txtUrl.getScene().getWindow();
         if (stage != null){
             alerta.initOwner(stage); //Establecer componente padre
         }
 
         alerta.showAndWait();
     }
+
 }
