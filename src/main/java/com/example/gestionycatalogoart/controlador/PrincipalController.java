@@ -1,10 +1,47 @@
 package com.example.gestionycatalogoart.controlador;
 
 import com.example.gestionycatalogoart.dao.ConexionBD;
+import javafx.fxml.FXML;
 
 public class PrincipalController {
 
-    public void setConexion(ConexionBD conexion){
+    @FXML
+    private CambiarEstadoController cambiarEController;
+    @FXML
+    private CatalogoController catalogoController;
+    @FXML
+    private ClientesController clientesController;
+    @FXML
+    private ColaboradoresController colaboradoresController;
+    @FXML
+    private ColeccionesController coleccionesController;
+    @FXML
+    private DetallePiezaController detallePController;
+    @FXML
+    private PiezaFormController piezaFormController;
+    @FXML
+    private ReportesController reportesController;
+    @FXML
+    private VentasController ventasController;
 
+    public void setConexion(ConexionBD conexion){
+        if(cambiarEController != null)
+            cambiarEController.setConexion(conexion);
+        if(catalogoController != null)
+            catalogoController.setConexion(conexion);
+        if(clientesController!= null)
+            clientesController.setConexion(conexion);
+        if(colaboradoresController != null)
+            colaboradoresController.setConexion(conexion);
+        if(coleccionesController != null)
+            coleccionesController.setConexion(conexion);
+        if(detallePController != null)
+            detallePController.setConexion(conexion);
+        if(piezaFormController != null)
+            piezaFormController.setConexion(conexion);
+        if(reportesController != null)
+            reportesController.setConexion(conexion);
+        if(ventasController != null)
+            ventasController.setConexion(conexion);
     }
 }
