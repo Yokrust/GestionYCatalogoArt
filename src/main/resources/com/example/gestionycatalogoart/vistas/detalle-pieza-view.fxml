@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<!-- 3 - Detalle de pieza -->
+<VBox prefHeight="520.0" prefWidth="800.0" spacing="12.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <Label fx:id="lblTitulo" text="Nombre de la pieza">
+        <font><Font name="System Bold" size="22.0" /></font>
+    </Label>
+    <HBox spacing="24.0">
+        <StackPane maxHeight="170.0" maxWidth="180.0" minHeight="170.0" minWidth="180.0" style="-fx-background-color: #eeeeee; -fx-border-color: #bbbbbb;">
+            <Label text="Foto principal" />
+            <ImageView fx:id="imgFoto" fitHeight="168.0" fitWidth="178.0" preserveRatio="true" />
+        </StackPane>
+        <GridPane hgap="16.0" vgap="10.0" HBox.hgrow="ALWAYS">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="75.0" />
+                <ColumnConstraints prefWidth="140.0" />
+                <ColumnConstraints prefWidth="80.0" />
+                <ColumnConstraints prefWidth="230.0" />
+            </columnConstraints>
+            <Label text="Tipo" />
+            <Label fx:id="lblTipo" text="—" GridPane.columnIndex="1" />
+            <Label text="Colección" GridPane.rowIndex="1" />
+            <Label fx:id="lblColeccion" text="—" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Técnica" GridPane.rowIndex="2" />
+            <Label fx:id="lblTecnica" text="—" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label text="Medidas" GridPane.rowIndex="3" />
+            <Label fx:id="lblMedidas" text="—" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label text="Creación" GridPane.rowIndex="4" />
+            <Label fx:id="lblCreacion" text="—" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <Label text="Materiales" GridPane.columnIndex="2" />
+            <Label fx:id="lblMateriales" text="—" wrapText="true" GridPane.columnIndex="3" />
+            <Label text="Estado" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <Label fx:id="lblEstado" text="—" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+            <Label text="Ubicación" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+            <Label fx:id="lblUbicacion" text="—" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+            <Label text="Precio" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+            <Label fx:id="lblPrecio" text="—" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+            <CheckBox fx:id="chkVisible" disable="true" text="Visible al público" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="4" />
+        </GridPane>
+    </HBox>
+    <HBox spacing="16.0">
+        <Label minWidth="70.0" text="Concepto" />
+        <Label fx:id="lblConcepto" text="—" wrapText="true" />
+    </HBox>
+    <Label text="Historial de movimientos">
+        <font><Font name="System Bold" size="14.0" /></font>
+    </Label>
+    <TableView fx:id="tblHistorial" prefHeight="130.0" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colFecha" prefWidth="130.0" text="Fecha" />
+            <TableColumn fx:id="colAnterior" prefWidth="150.0" text="Estado anterior" />
+            <TableColumn fx:id="colNuevo" prefWidth="150.0" text="Estado nuevo" />
+            <TableColumn fx:id="colUbicacion" prefWidth="200.0" text="Ubicación nueva" />
+            <TableColumn fx:id="colUsuario" prefWidth="120.0" text="Usuario" />
+        </columns>
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+    </TableView>
+    <HBox spacing="12.0">
+        <Button fx:id="btnEditar" style="-fx-base: #0057c8;" text="Editar" />
+        <Button fx:id="btnCambiarEstado" text="Cambiar estado" />
+        <Button fx:id="btnArchivar" text="Archivar" />
+        <Button fx:id="btnEliminar" text="Eliminar" />
+        <Button fx:id="btnCerrar" text="Cerrar" />
+    </HBox>
+</VBox>

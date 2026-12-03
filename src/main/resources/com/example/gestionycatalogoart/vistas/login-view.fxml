@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" prefHeight="280.0" prefWidth="420.0" spacing="18.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <Label text="Iniciar sesión">
+        <font><Font name="System Bold" size="22.0" /></font>
+    </Label>
+    <GridPane alignment="CENTER" hgap="16.0" vgap="12.0">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="90.0" />
+            <ColumnConstraints prefWidth="210.0" />
+        </columnConstraints>
+        <Label text="URL (BD)" />
+        <TextField fx:id="txtUrl" text="localhost:3306/arte" GridPane.columnIndex="1" />
+        <Label text="Usuario" GridPane.rowIndex="1" />
+        <TextField fx:id="txtUsuario" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <Label text="Contraseña" GridPane.rowIndex="2" />
+        <PasswordField fx:id="txtPassword" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+    </GridPane>
+    <HBox alignment="CENTER" spacing="12.0">
+        <Button fx:id="btnIngresar" defaultButton="true" style="-fx-base: #0057c8;" text="Ingresar" />
+        <Button fx:id="btnPublico" text="Ver catálogo público" />
+    </HBox>
+</VBox>

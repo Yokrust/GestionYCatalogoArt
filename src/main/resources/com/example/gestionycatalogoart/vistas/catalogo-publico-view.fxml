@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<!-- 13 - Catalogo publico -->
+<VBox prefHeight="500.0" prefWidth="800.0" spacing="12.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <Label text="Catálogo de arte">
+        <font><Font name="System Bold" size="22.0" /></font>
+    </Label>
+    <HBox alignment="BOTTOM_LEFT" spacing="16.0">
+        <VBox spacing="4.0">
+            <Label text="Nombre" />
+            <TextField fx:id="txtNombre" prefWidth="260.0" />
+        </VBox>
+        <VBox spacing="4.0">
+            <Label text="Colección" />
+            <ComboBox fx:id="cmbColeccion" prefWidth="200.0" promptText="Todas" />
+        </VBox>
+        <Button fx:id="btnBuscar" style="-fx-base: #0057c8;" text="Buscar" />
+    </HBox>
+    <!-- Las tarjetas de las piezas se crean desde el codigo dentro del FlowPane -->
+    <ScrollPane fitToWidth="true" prefHeight="230.0" VBox.vgrow="ALWAYS">
+        <content>
+            <FlowPane fx:id="flwPiezas" hgap="16.0" vgap="16.0">
+                <padding>
+                    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                </padding>
+            </FlowPane>
+        </content>
+    </ScrollPane>
+    <Label fx:id="lblSeleccion" text="Solicitud de interés · Pieza seleccionada: —">
+        <font><Font name="System Bold" size="14.0" /></font>
+    </Label>
+    <HBox alignment="BOTTOM_LEFT" spacing="12.0">
+        <VBox prefWidth="100.0" spacing="4.0" HBox.hgrow="ALWAYS">
+            <Label text="Nombre" />
+            <TextField fx:id="txtInteresado" />
+        </VBox>
+        <VBox prefWidth="100.0" spacing="4.0" HBox.hgrow="ALWAYS">
+            <Label text="Correo" />
+            <TextField fx:id="txtCorreo" />
+        </VBox>
+        <VBox prefWidth="100.0" spacing="4.0" HBox.hgrow="ALWAYS">
+            <Label text="Teléfono" />
+            <TextField fx:id="txtTelefono" />
+        </VBox>
+        <VBox prefWidth="100.0" spacing="4.0" HBox.hgrow="ALWAYS">
+            <Label text="Mensaje" />
+            <TextField fx:id="txtMensaje" />
+        </VBox>
+        <Button fx:id="btnEnviar" minWidth="120.0" style="-fx-base: #0057c8;" text="Enviar solicitud" />
+    </HBox>
+</VBox>

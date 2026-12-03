@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<!-- 4 - Registrar / editar pieza -->
+<VBox prefHeight="520.0" prefWidth="800.0" spacing="14.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <Label fx:id="lblTitulo" text="Registrar pieza">
+        <font><Font name="System Bold" size="22.0" /></font>
+    </Label>
+    <HBox spacing="30.0" VBox.vgrow="ALWAYS">
+        <GridPane hgap="12.0" vgap="12.0">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="100.0" />
+                <ColumnConstraints prefWidth="240.0" />
+            </columnConstraints>
+            <Label text="Nombre" />
+            <TextField fx:id="txtNombre" GridPane.columnIndex="1" />
+            <Label text="Tipo" GridPane.rowIndex="1" />
+            <ComboBox fx:id="cmbTipo" editable="true" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Colección" GridPane.rowIndex="2" />
+            <ComboBox fx:id="cmbColeccion" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label text="Técnica" GridPane.rowIndex="3" />
+            <ComboBox fx:id="cmbTecnica" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label text="Medidas" GridPane.rowIndex="4" />
+            <TextField fx:id="txtMedidas" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <Label text="Concepto" GridPane.rowIndex="5" />
+            <TextArea fx:id="txtConcepto" prefRowCount="4" prefWidth="240.0" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+        </GridPane>
+        <GridPane hgap="12.0" vgap="12.0">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="120.0" />
+                <ColumnConstraints prefWidth="240.0" />
+            </columnConstraints>
+            <Label text="Precio" />
+            <TextField fx:id="txtPrecio" GridPane.columnIndex="1" />
+            <Label text="Estado" GridPane.rowIndex="1" />
+            <ComboBox fx:id="cmbEstado" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Ubicación" GridPane.rowIndex="2" />
+            <TextField fx:id="txtUbicacion" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label text="Fecha de creación" GridPane.rowIndex="3" />
+            <DatePicker fx:id="dpFecha" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label text="Material" GridPane.rowIndex="4" />
+            <ComboBox fx:id="cmbMaterial" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <Label text="Cantidad aprox." GridPane.rowIndex="5" />
+            <HBox spacing="12.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                <TextField fx:id="txtCantidad" HBox.hgrow="ALWAYS" />
+                <Button fx:id="btnAgregarMaterial" minWidth="80.0" text="Agregar" />
+            </HBox>
+            <ListView fx:id="lstMateriales" prefHeight="80.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+            <Label text="Fotografías" GridPane.rowIndex="7" />
+            <Button fx:id="btnFotos" text="Seleccionar archivos" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+            <CheckBox fx:id="chkVisible" text="Visible al público" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+        </GridPane>
+    </HBox>
+    <HBox spacing="12.0">
+        <Button fx:id="btnGuardar" style="-fx-base: #0057c8;" text="Guardar" />
+        <Button fx:id="btnCancelar" text="Cancelar" />
+    </HBox>
+</VBox>
