@@ -1,5 +1,6 @@
-package com.example.gestionycatalogoart;
+package com.example.gestionycatalogoart.controlador;
 
+import com.example.gestionycatalogoart.ManejadorGestionCatalogo;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -26,7 +27,7 @@ public class LoginController {
         urlTxt.setOnAction(e -> usuarioTxt.requestFocus());
         usuarioTxt.setOnAction(event -> passwordTxt.requestFocus());
         passwordTxt.setOnAction(event -> ingresar());
-        urlTxt.setText("jdbc:mysql://localhost:3306/changeme");
+        urlTxt.setText("jdbc:mysql://localhost:3306/gestionycatalogodb");
     }
 
     @FXML
@@ -69,7 +70,8 @@ public class LoginController {
             Scene scene = new Scene(fxmlLoader.load(), 600, 600);
 
             GestionCatalogoController controller = fxmlLoader.getController();
-            controller.configurarConexion(url, usuario, password);
+           //Todo: La conexion se manejara con Conexion, a implementarse en DAO
+           // controller.configurarConexion(url, usuario, password);
 
             Stage stage = (Stage) usuarioTxt.getScene().getWindow();
             stage.setTitle("Gestion y Catalogo");

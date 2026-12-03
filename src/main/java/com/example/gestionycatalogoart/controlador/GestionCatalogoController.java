@@ -1,5 +1,7 @@
-package com.example.gestionycatalogoart;
+package com.example.gestionycatalogoart.controlador;
 
+import com.example.gestionycatalogoart.ManejadorGestionCatalogo;
+import com.example.gestionycatalogoart.Pieza;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -33,13 +35,7 @@ public class GestionCatalogoController {
     @FXML
     private TableColumn<Pieza, Double> columnaSalario;
 
-    private ManejadorGestionCatalogo empleados;
     private ObservableList<Pieza> listaPiezas;
-
-    public void configurarConexion(String url, String nombre, String password){
-        empleados = new ManejadorGestionCatalogo(url, nombre, password);
-        cargarDatos();
-    }
 
     @FXML
     public void initialize() {

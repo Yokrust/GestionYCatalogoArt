@@ -13,9 +13,11 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
 
 <?import javafx.scene.control.CheckBox?>
-<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.gestionycatalogoart.GestionCatalogoController">
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.gestionycatalogoart.controlador.GestionCatalogoController">
    <children>
       <Label alignment="BOTTOM_CENTER" contentDisplay="BOTTOM" text="Lista de empleados" textAlignment="CENTER">
          <font>
@@ -97,4 +99,56 @@
    <padding>
       <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
    </padding>
+
+    <TabPane fx:id="tabPanePrincipal"
+             tabClosingPolicy="UNAVAILABLE"
+             prefHeight="700.0" prefWidth="1100.0"
+             xmlns="http://javafx.com/javafx/21"
+             xmlns:fx="http://javafx.com/fxml/1"
+             fx:controller="com.example.gestionycatalogoart.controlador.MainController">
+
+        <tabs>
+            <Tab fx:id="tabCatalogo" text="Catálogo">
+                <content>
+                    <fx:include fx:id="catalogoView" source="tab-catalogo.fxml"/>
+                </content>
+            </Tab>
+
+            <Tab fx:id="tabColecciones" text="Colecciones">
+                <content>
+                    <fx:include fx:id="coleccionesView" source="tab-colecciones.fxml"/>
+                </content>
+            </Tab>
+
+            <Tab fx:id="tabClientes" text="Clientes">
+                <content>
+                    <fx:include fx:id="clientesView" source="tab-clientes.fxml"/>
+                </content>
+            </Tab>
+
+            <Tab fx:id="tabVentas" text="Ventas">
+                <content>
+                    <fx:include fx:id="ventasView" source="tab-ventas.fxml"/>
+                </content>
+            </Tab>
+
+            <Tab fx:id="tabPrestamos" text="Préstamos">
+                <content>
+                    <fx:include fx:id="prestamosView" source="tab-prestamos.fxml"/>
+                </content>
+            </Tab>
+
+            <Tab fx:id="tabReportes" text="Reportes">
+                <content>
+                    <fx:include fx:id="reportesView" source="tab-reportes.fxml"/>
+                </content>
+            </Tab>
+
+            <Tab fx:id="tabColaboradores" text="Colaboradores">
+                <content>
+                    <fx:include fx:id="colaboradoresView" source="tab-colaboradores.fxml"/>
+                </content>
+            </Tab>
+        </tabs>
+    </TabPane>
 </VBox>

@@ -87,8 +87,8 @@ public class UsuarioDAO {
             ps.setString(1, usuario.getNombre());
             ps.setString(2, usuario.getUsername());
             ps.setString(3, usuario.getRol());
-            ps.setBoolean(3, usuario.isActivo());
-            ps.setInt(4, usuario.getIdUsuario());
+            ps.setBoolean(4, usuario.isActivo());
+            ps.setInt(5, usuario.getIdUsuario());
             ps.executeUpdate();
         }
     }

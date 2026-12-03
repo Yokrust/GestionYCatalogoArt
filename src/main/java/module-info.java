@@ -12,4 +12,6 @@ module com.example.gestionycatalogoart {
     exports com.example.gestionycatalogoart;
     exports com.example.gestionycatalogoart.modelo;
     exports com.example.gestionycatalogoart.dao;
+    exports com.example.gestionycatalogoart.controlador;
+    opens com.example.gestionycatalogoart.controlador to javafx.fxml;
 }
