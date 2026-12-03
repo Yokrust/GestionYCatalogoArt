@@ -37,8 +37,12 @@ public class HistorialDAO {
 
     //C - Create(INSERT)
     public void insertar(Connection conn, HistorialMovimiento movimiento) throws SQLException {
-        String sql = "INSERT INTO Historial_Movimientos (id_pieza, id_usuario, estado_anterior, estado_nuevo, ubicacion_anterior, ubicacion_nueva) " +
-                "VALUES (?, ?, ?, ?, ?, ?)";
+        LocalDateTime fecha = movimiento.getFechaMovimiento() != null
+                ? movimiento.getFechaMovimiento() : LocalDateTime.now();
+
+        String sql = "INSERT INTO Historial_Movimientos (id_pieza, id_usuario, estado_anterior, estado_nuevo, " +
+                "ubicacion_anterior, ubicacion_nueva, fecha_movimiento) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?)";
         try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setInt(1, movimiento.getPieza().getIdPieza());
             ps.setInt(2, movimiento.getUsuario().getIdUsuario());
@@ -46,6 +50,7 @@ public class HistorialDAO {
             ps.setString(4, movimiento.getEstadoNuevo());
             ps.setString(5, movimiento.getUbicacionAnterior());
             ps.setString(6, movimiento.getUbicacionNueva());
+            ps.setObject(7, fecha);
             ps.executeUpdate();
 
             try(ResultSet claves = ps.getGeneratedKeys()) {
@@ -53,6 +58,7 @@ public class HistorialDAO {
                     movimiento.setIdHistorial(claves.getInt(1));
                 }
             }
+            movimiento.setFechaMovimiento(fecha);
         }
     }
     public void insertar(HistorialMovimiento movimiento) throws SQLException {

@@ -39,16 +39,20 @@ public class SolicitudInteresDAO {
 
     //C - Create (INSERT)
     public void insertar(SolicitudInteres solicitud) throws SQLException {
+        LocalDateTime fecha = solicitud.getFechaSolicitud() != null
+                ? solicitud.getFechaSolicitud() : LocalDateTime.now();
+
         String sql = "INSERT INTO Solicitudes_Interes (id_pieza, nombre_interesado, correo_interesado, " +
-                "telefono_interesado, mensaje) " +
-                "VALUES (?, ?, ?, ?, ?)";
+                "telefono_interesado, mensaje, fecha_solicitud) " +
+                "VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection conn = conexionBD.getConexion();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setInt(1, solicitud.getPieza().getIdPieza());
             ps.setString(2, solicitud.getNombreInteresado());
             ps.setString(3, solicitud.getCorreoInteresado());
-            ps.setString(4, vacioANull(solicitud.getTelefonoInteresado()));;
+            ps.setString(4, vacioANull(solicitud.getTelefonoInteresado()));
             ps.setString(5, solicitud.getMensaje());
+            ps.setObject(6, fecha);
             ps.executeUpdate();
 
             try (ResultSet claves = ps.getGeneratedKeys()) {
@@ -56,6 +60,7 @@ public class SolicitudInteresDAO {
                     solicitud.setIdSolicitud(claves.getInt(1));
                 }
             }
+            solicitud.setFechaSolicitud(fecha);
         }
     }
 
@@ -114,7 +119,7 @@ public class SolicitudInteresDAO {
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, idSolicitud);
             ps.executeUpdate();
-             }
+        }
     }
 
 }
