@@ -2,6 +2,8 @@ package com.example.gestionycatalogoart.controlador;
 
 import com.example.gestionycatalogoart.dao.ConexionBD;
 import javafx.fxml.FXML;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
 
 public class PrincipalController {
 
@@ -26,6 +28,21 @@ public class PrincipalController {
     @FXML
     private VentasController ventasController;
 
+    @FXML
+    private TabPane tabPrincipal;
+    @FXML
+    private Tab tabVentas;
+    @FXML
+    private Tab tabReportes;
+    @FXML
+    private Tab tabColaboradores;
+
+    @FXML
+    public void initialize() {
+        if (!Sesion.esAdministrador()) {
+            tabPrincipal.getTabs().removeAll(tabVentas, tabReportes, tabColaboradores);
+        }
+    }
     public void setConexion(ConexionBD conexion){
         if(cambiarEController != null)
             cambiarEController.setConexion(conexion);

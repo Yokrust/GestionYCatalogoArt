@@ -103,21 +103,7 @@ public class CambiarEstadoController implements Controller {
     }
 
     private int obtenerIdUsuarioActivo() throws SQLException {
-        if (usuarioActual != null && usuarioActual.getIdUsuario() > 0) {
-            return usuarioActual.getIdUsuario();
-        }
-        if (usuarioDAO != null) {
-            List<Usuario> usuarios = usuarioDAO.listar();
-            for (Usuario u : usuarios) {
-                if (u.isActivo()) {
-                    return u.getIdUsuario();
-                }
-            }
-            if (!usuarios.isEmpty()) {
-                return usuarios.get(0).getIdUsuario();
-            }
-        }
-        return 1;
+        return Sesion.getIdUsuario();
     }
 
     private void cerrar() {

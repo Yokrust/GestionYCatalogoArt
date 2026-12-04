@@ -96,6 +96,11 @@ public class DetallePiezaController implements Controller {
         btnArchivar.setOnAction(e -> archivarPieza());
         btnEliminar.setOnAction(e -> eliminarPieza());
         btnCerrar.setOnAction(e -> cerrar());
+
+        if (!Sesion.esAdministrador()) {
+            btnEliminar.setVisible(false);
+            btnEliminar.setManaged(false);
+        }
     }
 
     @Override
@@ -245,7 +250,7 @@ public class DetallePiezaController implements Controller {
         }
 
         Optional<ButtonType> res = confirm.showAndWait();
-        if (res.isPresent() || res.get() != ButtonType.OK) return;
+        if (!res.isPresent() || res.get() != ButtonType.OK) return;
 
         try {
             int idUsuario = obtenerIdUsuarioActivo();
@@ -269,7 +274,7 @@ public class DetallePiezaController implements Controller {
         }
 
         Optional<ButtonType> res = confirm.showAndWait();
-        if (res.isPresent() || res.get() != ButtonType.OK) return;
+        if (!res.isPresent() || res.get() != ButtonType.OK) return;
 
         try {
             piezaDAO.eliminar(pieza.getIdPieza());
@@ -282,18 +287,7 @@ public class DetallePiezaController implements Controller {
     }
 
     private int obtenerIdUsuarioActivo() throws SQLException {
-        if (usuarioDAO != null) {
-            List<Usuario> usuarios = usuarioDAO.listar();
-            for (Usuario u : usuarios) {
-                if (u.isActivo()) {
-                    return u.getIdUsuario();
-                }
-            }
-            if (!usuarios.isEmpty()) {
-                return usuarios.get(0).getIdUsuario();
-            }
-        }
-        return 1;
+        return Sesion.getIdUsuario();
     }
 
     private String valorODefault(String valor) {

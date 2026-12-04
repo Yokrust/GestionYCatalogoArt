@@ -245,13 +245,7 @@ public class VentasController implements Controller {
     }
 
     private int obtenerIdUsuarioActivo() throws SQLException {
-        List<Usuario> usuarios = usuarioDAO.listar();
-        for (Usuario u : usuarios) {
-            if (u.isActivo()) {
-                return u.getIdUsuario();
-            }
-        }
-        return usuarios.isEmpty() ? -1 : usuarios.get(0).getIdUsuario();
+        return Sesion.getIdUsuario();
     }
 
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
