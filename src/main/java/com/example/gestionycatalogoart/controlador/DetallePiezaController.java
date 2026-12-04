@@ -245,7 +245,7 @@ public class DetallePiezaController implements Controller {
         }
 
         Optional<ButtonType> res = confirm.showAndWait();
-        if (res.isEmpty() || res.get() != ButtonType.OK) return;
+        if (res.isPresent() || res.get() != ButtonType.OK) return;
 
         try {
             int idUsuario = obtenerIdUsuarioActivo();
@@ -269,7 +269,7 @@ public class DetallePiezaController implements Controller {
         }
 
         Optional<ButtonType> res = confirm.showAndWait();
-        if (res.isEmpty() || res.get() != ButtonType.OK) return;
+        if (res.isPresent() || res.get() != ButtonType.OK) return;
 
         try {
             piezaDAO.eliminar(pieza.getIdPieza());

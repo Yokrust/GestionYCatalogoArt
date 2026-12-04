@@ -278,10 +278,9 @@ public class CatalogoController implements Controller {
             if (controller instanceof Controller) {
                 ((Controller) controller).setConexion(conexion);
             }
-            // Si DetallePiezaController implementa setPieza(Pieza), puedes descomentar:
-            // if (esDetalle && controller instanceof DetallePiezaController) {
-            //     ((DetallePiezaController) controller).setPieza(tblPiezas.getSelectionModel().getSelectedItem());
-            // }
+             if (esDetalle && controller instanceof DetallePiezaController) {
+                 ((DetallePiezaController) controller).setPieza(tblPiezas.getSelectionModel().getSelectedItem());
+            }
 
             Stage stage = new Stage();
             stage.setTitle(titulo);

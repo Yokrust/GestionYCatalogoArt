@@ -20,6 +20,8 @@ public class PrincipalController {
     @FXML
     private PiezaFormController piezaFormController;
     @FXML
+    private PrestamosController prestamosController;
+    @FXML
     private ReportesController reportesController;
     @FXML
     private VentasController ventasController;
@@ -39,6 +41,8 @@ public class PrincipalController {
             detallePController.setConexion(conexion);
         if(piezaFormController != null)
             piezaFormController.setConexion(conexion);
+        if(prestamosController != null)
+            prestamosController.setConexion(conexion);
         if(reportesController != null)
             reportesController.setConexion(conexion);
         if(ventasController != null)
