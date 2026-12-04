@@ -64,7 +64,7 @@ public class LoginController {
         }
 
         try {
-            //Se valida contra la tabla Usuarios, no contra MySQL
+            //Se valida contra la tabla Usuarios
             Usuario encontrado = new UsuarioDAO(conexion).autenticar(usuario, password);
             if (encontrado == null) {
                 mostrarError("Usuario o contraseña incorrectos.");

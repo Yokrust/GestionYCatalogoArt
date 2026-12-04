@@ -43,6 +43,7 @@ public class PrincipalController {
             tabPrincipal.getTabs().removeAll(tabVentas, tabReportes, tabColaboradores);
         }
     }
+
     public void setConexion(ConexionBD conexion){
         if(cambiarEController != null)
             cambiarEController.setConexion(conexion);
